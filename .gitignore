@@ -1,0 +1,21 @@
+# Build output and caches
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local Ruby dependencies
+vendor/
+.bundle/
+
+# Unpublished posts: this repository is public
+docs/_drafts/
+
+# System and editor files
+.DS_Store
+*.log
+*.swp
+*.tmp
+.env*
+.idea/
+.vscode/

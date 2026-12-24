@@ -1,0 +1,5 @@
+# Local preview only. GitHub Pages does not use this file to publish.
+source "https://rubygems.org"
+
+# Keep in step with https://pages.github.com/versions.json
+gem "github-pages", "232", group: :jekyll_plugins

@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="post">
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>
+  </header>
+{%- comment -%} Make scrolling code and tables reachable by keyboard. {%- endcomment %}
+{{ content
+  | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">'
+  | replace: '<table>', '<div class="table" role="region" aria-label="Table" tabindex="0"><table>'
+  | replace: '</table>', '</table></div>' }}
+</article>

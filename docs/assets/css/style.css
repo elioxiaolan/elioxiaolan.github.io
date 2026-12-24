@@ -1,0 +1,183 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #12151c);
+  --text: light-dark(#14171f, #e8ebf2);
+  --muted: light-dark(#5b6270, #a9b1c0);
+  --accent: light-dark(#1f4fd8, #8fb0ff);
+  --line: light-dark(#dfe1e6, #333a48);
+}
+
+/* A visitor's saved choice overrides the device setting. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 "Instrument Sans", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 67.5rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+p, ul, ol { margin: 0; }
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+#main:focus { outline: none; }
+img { max-width: 100%; height: auto; }
+pre { max-width: 100%; overflow-x: auto; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+}
+.skip:focus { top: 0.5rem; z-index: 1; }
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-block: 1.25rem;
+}
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+.site-name { margin-right: auto; }
+.site-header a:hover { text-decoration: underline; text-underline-offset: 0.4em; }
+.site-header nav a[aria-current] {
+  font-weight: 600;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.4em;
+}
+.site-name { font-weight: 600; }
+
+/* Night mode switch: the knob moves, so its state does not depend on color. */
+.mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.mode[hidden] { display: none; }
+.mode::before {
+  content: "";
+  width: 2.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--accent);
+  border-radius: 1rem;
+  background: radial-gradient(circle at 0.5rem 50%, var(--accent) 0.3125rem, transparent 0.375rem);
+}
+.mode[aria-pressed="true"]::before {
+  background: radial-gradient(circle at calc(100% - 0.5rem) 50%, var(--bg) 0.3125rem, var(--accent) 0.375rem);
+}
+
+main { flex: 1; padding-block: clamp(0.75rem, 2vw, 1.5rem) clamp(2.5rem, 7vw, 5.5rem); }
+
+/* Home */
+.intro { max-width: 45rem; }
+.intro h1 { font-size: clamp(2.75rem, 7vw, 4.75rem); line-height: 1.05; letter-spacing: -0.03em; }
+.intro p { max-width: 34rem; font-size: 1.375rem; line-height: 1.5; color: var(--muted); }
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { text-decoration: underline; }
+.greeting { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.25rem; }
+.profiles { display: flex; gap: 0.25rem; padding: 0; list-style: none; }
+.profiles a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+/* GitHub's logo is black, or white on dark backgrounds. */
+.profiles a[href*="github.com"] { color: var(--text); }
+
+/* Page with section headings beside their text on wide screens */
+.message > * + *, .sections > * + * { margin-top: 1.25rem; }
+.sections hr { width: 100%; margin-block: 2.5rem 1.25rem; border: 0; border-top: 1px solid var(--line); }
+.sections h3 + p { margin-top: 0.25rem; }
+
+/* Job or degree with its logo on the left */
+.entry { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; }
+.entry > * { grid-column: 2; }
+.entry > p:first-child { grid-column: 1; grid-row: 1 / span 2; }
+.entry img { display: block; border-radius: 0.25rem; }
+
+@media (min-width: 48rem) {
+  .sections { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: 3rem; align-content: start; }
+  .sections > * { grid-column: 2; }
+  .sections > .intro, .sections > hr { grid-column: 1 / -1; }
+  .sections > h2 { grid-column: 1; }
+}
+
+/* Blog list */
+time { color: var(--muted); font-size: 0.9375rem; }
+.posts { max-width: 45rem; margin-top: 1.5rem; padding: 0; list-style: none; }
+.posts li { padding-block: 1.75rem; }
+.posts li + li { border-top: 1px solid var(--line); }
+.posts h2 a { color: inherit; text-decoration: none; }
+.posts h2 a:hover { text-decoration: underline; }
+.posts p { margin-block: 0.375rem; color: var(--muted); }
+
+/* Blog post */
+.post { max-width: 42rem; }
+.post header { margin-bottom: 2.5rem; }
+.post header time { display: block; margin-top: 1rem; }
+.post > * + * { margin-top: 1.25rem; }
+.post > h2 { margin-top: 2.5rem; }
+.post > h3 { margin-top: 2rem; }
+.post :is(ul, ol) { padding-left: 1.5rem; }
+.post li + li { margin-top: 0.375rem; }
+.post blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 3px solid var(--line); color: var(--muted); }
+.post hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5rem; }
+.post :is(code, pre) { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9375rem; }
+.post pre { margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 0.5rem; line-height: 1.5; }
+.post pre code { overflow-wrap: normal; }
+.post div.highlighter-rouge { max-width: 100%; }
+.post .table { max-width: 100%; overflow-x: auto; }
+.post table { border-collapse: collapse; }
+.post :is(th, td) { padding: 0.5rem 0.75rem; border: 1px solid var(--line); text-align: left; }
