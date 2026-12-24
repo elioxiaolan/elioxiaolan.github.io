@@ -1,10 +1,10 @@
 # Feature Specification: Personal Website
 
-**Feature Branch**: `001-personal-website`
+**Feature Branch**: `build-personal-website`
 
 **Created**: 2026-12-23
 
-**Status**: Draft
+**Status**: Approved
 
 **Input**: User description: "A personal website introducing me to audience who review this website, with About, Blog, Contact sections in [?] style, I dont know what style is the best, can you give me some options"
 
@@ -34,8 +34,8 @@ not know the owner, then ask them to say who the owner is and what they do.
 
 ### User Story 2 - Contact the owner (Priority: P2)
 
-A visitor who wants to get in touch finds the Contact section and uses a contact method the owner
-has approved.
+A visitor who wants to get in touch uses the LinkedIn or GitHub icon beside the greeting, or the email
+address in the Contact section.
 
 **Why this priority**: Contact turns a visitor's interest into a conversation, and needs little
 content.
@@ -124,7 +124,8 @@ site. Confirm that the chosen mode is kept throughout.
   shown as labeled icons beside the greeting that open in a new tab, and an owner-approved public email address, shown as a
   link under Contact. It MUST NOT show a phone number or contact form.
 - **FR-009**: All pages MUST share the Clean Minimal style: generous empty space, one simple modern
-  typeface, and a single blue accent color used only for links and actions. Light mode MUST use a
+  typeface, and a single blue accent color used only for links and actions. The GitHub icon
+  is the exception: it uses the text color, dark in light mode and light in night mode. Light mode MUST use a
   white background, and night mode a dark background with light text and the same layout. The site MUST NOT include a photo of the owner or a space reserved for one.
 - **FR-010**: All pages MUST be usable on phones, tablets, and desktops, by keyboard, and with
   screen readers.
