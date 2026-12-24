@@ -1,0 +1,42 @@
+# Restart the preview after changing this file.
+title: Xiao (Elio) Lan
+intro: Hi there, this is Elio.
+description: Xiao (Elio) Lan is a software engineer at Bloomberg.
+
+# Navigation shows only finished sections, in this order.
+nav:
+  - title: Blog
+    url: /blog/
+    section: blog
+
+# Public email address shown under Contact on Home.
+email: elio.xiao.lan@outlook.com
+
+# Profile icons shown beside the introduction. Each needs a matching _includes/icon-<icon>.svg file.
+profiles:
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/xiao-lan/
+  - label: GitHub
+    icon: github
+    url: https://github.com/elioxiaolan
+
+url: https://elioxiaolan.github.io
+repository: elioxiaolan/elioxiaolan.github.io
+timezone: UTC
+# Show posts dated "today" in time zones ahead of UTC. Posts cannot be scheduled.
+future: true
+permalink: /blog/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      section: blog
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.title | escape }}{% else %}{{ page.title | escape }} | {{ site.title | escape }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply a saved light or night mode before the page is drawn.
+    function savedTheme() {
+      try {
+        var theme = localStorage.getItem("theme");
+        return theme === "light" || theme === "dark" ? theme : null;
+      } catch (error) {
+        return null;
+      }
+    }
+    if (savedTheme()) document.documentElement.dataset.theme = savedTheme();
+  </script>
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap site-header">
+    <a class="site-name" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title | escape }}</a>
+    <nav aria-label="Main">
+      {%- for item in site.nav %}
+      <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.section and page.section == item.section %} aria-current="true"{% endif %}>{{ item.title | escape }}</a>
+      {%- endfor %}
+    </nav>
+    <button class="mode" type="button" aria-pressed="false" hidden>Night mode</button>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var button = document.querySelector(".mode");
+        var device = matchMedia("(prefers-color-scheme: dark)");
+
+        function isNight() {
+          return root.dataset.theme ? root.dataset.theme === "dark" : device.matches;
+        }
+        function update() {
+          button.setAttribute("aria-pressed", String(isNight()));
+        }
+
+        button.addEventListener("click", function () {
+          root.dataset.theme = isNight() ? "light" : "dark";
+          try {
+            localStorage.setItem("theme", root.dataset.theme);
+          } catch (error) {
+            // Storage is blocked: the choice lasts until the visitor leaves this page.
+          }
+          update();
+        });
+        device.addEventListener("change", update);
+        // The Back button can restore an old copy of the page, so apply the latest choice.
+        addEventListener("pageshow", function (event) {
+          if (event.persisted && savedTheme()) root.dataset.theme = savedTheme();
+          update();
+        });
+
+        button.hidden = false;
+        update();
+      })();
+    </script>
+  </header>
+  <main id="main" class="wrap {{ page.main_class }}" tabindex="-1">
+{{ content }}
+  </main>
+</body>
+</html>
