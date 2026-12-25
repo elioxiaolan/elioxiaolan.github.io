@@ -5,9 +5,8 @@ main_class: sections
 ---
 
 <div class="intro">
-  <h1>{{ site.title | escape }}</h1>
   <div class="greeting">
-    <p>{{ site.intro | escape }}</p>
+    <h1>{{ site.intro | escape }}</h1>
     <ul class="profiles">
       {%- for profile in site.profiles %}
       <li><a href="{{ profile.url | escape }}" target="_blank" rel="noopener" aria-label="{{ profile.label | escape }} (opens in a new tab)" title="{{ profile.label | escape }}">{% include icon-{{ profile.icon }}.svg %}</a></li>

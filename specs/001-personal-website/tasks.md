@@ -133,8 +133,8 @@ LinkedIn and GitHub then became icons beside the greeting, leaving the email add
 - [ ] T031 (Owner) Run manual check 11 in quickstart.md with five first-time visitors, and revise `docs/index.md` if either target is missed
 - [X] T032 (Owner) Follow steps 1 and 2 of "Publish the first time" in quickstart.md: create the public repository and set the private commit email
 - [X] T033 Remove the temporary Sync Impact Report comment from `.specify/memory/constitution.md`, and review all files to be committed for private information
-- [ ] T034 (Owner) Approve the first commit and push to `main`, then turn on Pages for `/docs` and HTTPS using step 3 of "Publish the first time" in quickstart.md
-- [ ] T035 Repeat the main checks at `https://elioxiaolan.github.io`, confirming that an unknown address shows `docs/404.html` and that no `specs/` file is published
+- [X] T034 (Owner) Approve the first commit and push to `main`, then turn on Pages for `/docs` and HTTPS using step 3 of "Publish the first time" in quickstart.md
+- [X] T035 Repeat the main checks at `https://elioxiaolan.github.io`, confirming that an unknown address shows `docs/404.html` and that no `specs/` file is published
 - [ ] T036 (Owner) Publish the first real post in `docs/_posts/` and confirm that it takes under 10 minutes (SC-006); do this whenever a post is ready, as it does not block release
 
 ---

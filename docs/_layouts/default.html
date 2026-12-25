@@ -19,6 +19,8 @@
     if (savedTheme()) document.documentElement.dataset.theme = savedTheme();
   </script>
   <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/images/icon.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
@@ -30,7 +32,10 @@
       <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.section and page.section == item.section %} aria-current="true"{% endif %}>{{ item.title | escape }}</a>
       {%- endfor %}
     </nav>
-    <button class="mode" type="button" aria-pressed="false" hidden>Night mode</button>
+    <button class="mode" type="button" aria-label="Night mode" aria-pressed="false" hidden>
+      <svg class="moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 14.200A8.500 8.500 0 1 1 9.800 3.500a6.800 6.800 0 0 0 10.700 10.700z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+    </button>
     <script>
       (function () {
         var root = document.documentElement;
@@ -42,6 +47,7 @@
         }
         function update() {
           button.setAttribute("aria-pressed", String(isNight()));
+          button.title = isNight() ? "Switch to light mode" : "Switch to night mode";
         }
 
         button.addEventListener("click", function () {
