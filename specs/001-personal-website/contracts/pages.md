@@ -24,7 +24,9 @@ These addresses are permanent. Changing one breaks links that people have shared
 
 ## Mode control
 
-A native button labeled "Night mode" with `aria-pressed`: `true` in night mode, `false` in light mode.
+A native icon button: a moon in light mode and a sun in night mode, showing the mode it switches to. Its
+accessible name is "Night mode", with `aria-pressed`: `true` in night mode, `false` in light mode. A tooltip
+says what it does.
 
 | Situation | Behavior |
 |---|---|
