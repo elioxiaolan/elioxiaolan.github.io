@@ -5,7 +5,7 @@ description: "What I learned about spec-driven development by building this webs
 
 I've been hearing about spec-driven development (SDD) for the last couple of months. Over the Christmas break, I finally had time to dig into it and apply it to a brand new project: this website.
 
-This is my first time exploring SDD in depth, so I want to record how I used it. The steps I followed are by no means comprehensive, and I may update this post as I get more familiar with SDD.
+I've tried SDD before, but this is my first time exploring it in depth, so I want to record how I used it. The steps I followed are by no means comprehensive, and I may update this post as I get more familiar with SDD.
 
 The idea is simple: write down what you want in a specification, or spec, and agree on it before any code is written. This matters more with AI coding tools. If I only say "build me a personal website", the tool has to guess who it is for, which pages it needs, and what should stay private.
 
