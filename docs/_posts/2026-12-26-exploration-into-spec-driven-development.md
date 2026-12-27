@@ -13,19 +13,19 @@ I used [Spec Kit](https://github.com/github/spec-kit), a free toolkit from GitHu
 
 ## How I see the steps
 
-| Command | The question I ask myself |
-|---|---|
-| 1. `/speckit-constitution` | Which rules always apply? |
-| 2. `/speckit-specify` | What do I want, and who is it for? |
-| 3. `/speckit-clarify` | What is still unclear? |
-| 4. `/speckit-plan` | How should it be built? |
-| 5. `/speckit-tasks` | What are the steps, in order? |
-| 6. `/speckit-analyze` | Do the documents agree? |
-| 7. `/speckit-implement` | Does it work the way I wanted? |
+| Command | The question I ask myself | What I entered |
+|---|---|---|
+| 1. `/speckit-constitution` | Which rules always apply? | Build a personal website. Its URL should be elioxiaolan.github.io. |
+| 2. `/speckit-specify` | What do I want, and who is it for? | A personal website introducing me to the people who visit it, with About, Blog, and Contact sections. I don't know what style is best. Can you give me some options? |
+| 3. `/speckit-clarify` | What is still unclear? | Skipped |
+| 4. `/speckit-plan` | How should it be built? | Use the simplest static setup that lets me write blog posts in Markdown and publish to GitHub Pages. |
+| 5. `/speckit-tasks` | What are the steps, in order? | Just the command |
+| 6. `/speckit-analyze` | Do the documents agree? | Skipped |
+| 7. `/speckit-implement` | Does it work the way I wanted? | Complete phases 1 to 3 only, then stop so I can review. |
 
 Clarify and Analyze are optional. I skipped both this time, but I would try them on my next project, because they look like cheap ways to catch mistakes early.
 
-The commands below are the ones I typed for this website, with small grammar fixes and one shortened.
+The commands in this post are the ones I typed for this website, with small grammar fixes and one shortened.
 
 ## 1. Set the rules
 
