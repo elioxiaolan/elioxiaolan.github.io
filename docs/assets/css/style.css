@@ -166,6 +166,9 @@ time { color: var(--muted); font-size: 0.9375rem; }
 .post :is(code, pre) { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9375rem; }
 .post pre { margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 0.5rem; line-height: 1.5; }
 .post pre code { overflow-wrap: normal; }
+/* Plain text blocks, such as prompts, wrap instead of scrolling. */
+.post .language-text pre { white-space: pre-wrap; }
+.post .language-text code { overflow-wrap: anywhere; }
 .post div.highlighter-rouge { max-width: 100%; }
 .post .table { max-width: 100%; overflow-x: auto; }
 .post table { border-collapse: collapse; }
