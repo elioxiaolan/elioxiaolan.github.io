@@ -1,11 +1,11 @@
 ---
 layout: default
-title: About
+title: About Me
 permalink: /about/
 main_class: sections
 ---
 
-<h1 class="intro">About</h1>
+<h1 class="intro">About Me</h1>
 
 ---
 
