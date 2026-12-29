@@ -166,7 +166,25 @@ time { color: var(--muted); font-size: 0.9375rem; }
 .post :is(code, pre) { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9375rem; }
 .post pre { margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 0.5rem; line-height: 1.5; }
 .post pre code { overflow-wrap: normal; }
+/* Plain text blocks, such as prompts, wrap instead of scrolling. */
+.post .language-text pre { white-space: pre-wrap; }
+.post .language-text code { overflow-wrap: anywhere; }
 .post div.highlighter-rouge { max-width: 100%; }
 .post .table { max-width: 100%; overflow-x: auto; }
 .post table { border-collapse: collapse; }
 .post :is(th, td) { padding: 0.5rem 0.75rem; border: 1px solid var(--line); text-align: left; }
+
+/* Contents list: above the text on small screens, at its left on wide ones */
+.toc { font-size: 0.9375rem; line-height: 1.4; }
+.post .toc ul { padding-left: 1.125rem; }
+.post .toc li, .post .toc li + li { margin-top: 0.5rem; }
+.toc a { color: inherit; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.post :is(h2, h3) { scroll-margin-top: 1.5rem; }
+
+@media (min-width: 64rem) {
+  .post:has(> .toc) { position: relative; max-width: 59rem; padding-left: 17rem; }
+  .post > .toc { position: absolute; inset: 0 auto 0 0; width: 14rem; margin: 0; }
+  .toc > ul { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; }
+  .post > .toc + * { margin-top: 0; }
+}
