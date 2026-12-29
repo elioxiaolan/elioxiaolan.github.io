@@ -7,7 +7,7 @@ Pages"
 
 ## Summary
 
-Build a small site with Home and Blog pages in the Clean Minimal style, with light and
+Build a small site with Home and About pages in the Clean Minimal style, with light and
 night modes. Write posts in Markdown and let GitHub Pages' built-in Jekyll publish each push to `main`.
 Use one stylesheet, one small script, and no theme, custom workflow, or third-party requests. The reasons
 are in [research.md](./research.md).
@@ -83,11 +83,12 @@ docs/                        # The only folder that is published
 ├── _layouts/
 │   ├── default.html         # Head, header, navigation, mode control
 │   └── post.html
-├── _includes/               # LinkedIn and GitHub icons
+├── _includes/               # Email, LinkedIn, and GitHub icons
 ├── _posts/                  # Published posts
 ├── _drafts/                 # Ignored by git
-├── index.md                 # Home, with Experience, Education, and Contact
-├── blog.html
+├── index.html               # Home, with the introduction and post list
+├── about.md                 # Experience, Education, and Contact
+├── blog.html                # Sends the old /blog/ address to Home
 ├── 404.html
 └── assets/
     ├── css/style.css

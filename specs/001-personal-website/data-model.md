@@ -4,14 +4,15 @@ All data is stored in files. There is no database.
 
 ## Owner Profile
 
-Name, introduction, and site settings are in `docs/_config.yml`. Background text is in `docs/index.md`.
+Name, introduction, and site settings are in `docs/_config.yml`. Background text is in `docs/about.md`.
 
 | Field | Location | Rules |
 |---|---|---|
 | `title` | `_config.yml` | Required. The owner's public name. |
-| `intro` | `_config.yml` | Required. One short greeting or introduction. |
+| `intro` | `_config.yml` | Required. One short greeting. |
+| `purpose` | `_config.yml` | Required. One sentence on what the site is for, shown under the greeting. |
 | `description` | `_config.yml` | Required. Default description for search results. |
-| Background | `index.md` body | Required. Work experience and education in plain language (FR-004). |
+| Background | `about.md` body | Required. Work experience and education in plain language (FR-004). |
 
 ## Contact Method
 

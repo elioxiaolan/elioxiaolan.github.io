@@ -4,22 +4,26 @@
 
 | Address | Content | Current navigation item |
 |---|---|---|
-| `/` | Name, greeting with LinkedIn and GitHub icons, Experience, Education, and Contact (email) | Home |
-| `/blog/` | All posts, newest first; only the page heading when there are none | Blog |
-| `/blog/<slug>/` | One post: title, date, body | Blog |
+| `/` | Greeting, the site's purpose, and all posts, newest first; only the introduction when there are no posts | Home |
+| `/about/` | Experience, Education, and Contact (email, LinkedIn, and GitHub) | About |
+| `/blog/` | Redirect to `/`, which now lists the posts | None |
+| `/blog/<slug>/` | One post: title, date, body | None |
 | `/404.html` | "Page not found" and a link home, shown for unknown addresses | None |
 
 These addresses are permanent. Changing one breaks links that people have shared.
 
 ## Every page
 
+The `/blog/` redirect is exempt.
+
 - One `<h1>`, a unique `<title>`, and a unique meta description.
 - `lang="en"`, a skip link, and `header`, `nav`, and `main` landmarks. There is no footer.
-- Navigation order: owner's name (Home), Blog, mode control.
-- The current page's link has `aria-current="page"`. On a post, Blog has `aria-current="true"`.
-- The current item is also marked visually, not by color alone.
+- Navigation order: owner's name (Home), About, mode control.
+- The current page's link has `aria-current="page"`. Posts have no link in the navigation, so none is marked.
+- On About, the current item is also marked visually, not by color alone.
 - Visible keyboard focus, and touch targets at least 44px high.
-- No sideways page scrolling at 320px. Long code scrolls inside its own box.
+- No sideways page scrolling at 320px. Long code scrolls inside its own box, which the keyboard can
+  reach. Plain `text` blocks, such as prompts, wrap instead, so Tab skips them.
 - No requests to third-party servers.
 
 ## Mode control

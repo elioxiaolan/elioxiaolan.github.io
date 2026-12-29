@@ -6,10 +6,11 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>
   </header>
-{%- comment -%} Make scrolling code and tables reachable by keyboard, and open links to other sites in a new tab. {%- endcomment %}
+{%- comment -%} Make scrolling code and tables reachable by keyboard, skip plain text blocks because they wrap, and open links to other sites in a new tab. {%- endcomment %}
 {{ content
   | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http'
   | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">'
+  | replace: '<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0">', '<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight">'
   | replace: '<table>', '<div class="table" role="region" aria-label="Table" tabindex="0"><table>'
   | replace: '</table>', '</table></div>' }}
 </article>

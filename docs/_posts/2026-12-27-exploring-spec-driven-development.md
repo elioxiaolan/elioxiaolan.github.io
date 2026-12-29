@@ -14,7 +14,7 @@ In SDD, you write down what to build and how to check it before an AI coding age
 
 Contrary to a common first impression, SDD is not only for greenfield projects, which start from scratch. It also works for brownfield projects, which have existing codebases.
 
-![SDD is great for greenfield projects, which start from scratch, and brownfield projects, which are existing codebases.](/assets/images/sdd-greenfield-brownfield.png){: width="1344" height="836"}
+![SDD is great for greenfield projects, which start from scratch, and brownfield projects, which are existing codebases.](/assets/images/sdd-greenfield-brownfield.webp){: width="1344" height="836"}
 *Slide from [the course](https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents)*
 
 This post is a recap of [a course](https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents) on SDD and its example project, AgentClinic: a clinic where AI agents get relief from their humans. The goal is to extract a standard set of steps for day-to-day work.

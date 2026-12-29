@@ -74,6 +74,11 @@ The About heading, its menu link, and the "Read the blog" button were then remov
 Contact also moved onto Home, replacing `docs/contact.html` and its menu link.
 LinkedIn and GitHub then became icons beside the greeting, leaving the email address under Contact.
 
+**Later change (2026-12-28)**: At the owner's request, the blog list became Home (`docs/index.html`), with a
+smaller greeting and a sentence on what the site is for. Experience, Education, and Contact moved to
+`docs/about.md`, and LinkedIn and GitHub moved under Contact. About replaced Blog in the menu, and
+`docs/blog.html` now sends `/blog/` to Home.
+
 ---
 
 ## Phase 4: User Story 2 - Contact the owner (Priority: P2)
@@ -130,7 +135,7 @@ LinkedIn and GitHub then became icons beside the greeting, leaving the email add
 - [X] T028 [P] Create `tests/pa11y-ci.json` using the axe runner at WCAG 2 AA, listing Home, Blog, and 404 twice: once in light mode and once after clicking the mode button
 - [X] T029 Run every automated check in quickstart.md, including a temporary post in `docs/_posts/`, fix any failure in `docs/`, then delete the post
 - [ ] T030 Repeat all manual checks in quickstart.md except 11 at phone and desktop widths, review WCAG 2.2 AA items that tools cannot detect, and fix any failure in `docs/`
-- [ ] T031 (Owner) Run manual check 11 in quickstart.md with five first-time visitors, and revise `docs/index.md` if either target is missed
+- [ ] T031 (Owner) Run manual check 11 in quickstart.md with five first-time visitors, and revise `docs/index.html` or `docs/about.md` if either target is missed
 - [X] T032 (Owner) Follow steps 1 and 2 of "Publish the first time" in quickstart.md: create the public repository and set the private commit email
 - [X] T033 Remove the temporary Sync Impact Report comment from `.specify/memory/constitution.md`, and review all files to be committed for private information
 - [X] T034 (Owner) Approve the first commit and push to `main`, then turn on Pages for `/docs` and HTTPS using step 3 of "Publish the first time" in quickstart.md
