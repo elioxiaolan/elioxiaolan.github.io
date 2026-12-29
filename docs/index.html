@@ -1,0 +1,24 @@
+---
+layout: default
+title: Home
+description: Blog posts by Xiao (Elio) Lan, a software engineer at Bloomberg.
+main_class: sections
+---
+<div class="intro">
+  <h1>{{ site.intro | escape }}</h1>
+  <p>{{ site.purpose | escape }}</p>
+</div>
+
+<hr>
+
+{%- if site.posts.size > 0 %}
+<ul class="posts">
+  {%- for post in site.posts %}
+  <li>
+    <h2><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
+    <p>{{ post.description | escape }}</p>
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %B %Y" }}</time>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif %}

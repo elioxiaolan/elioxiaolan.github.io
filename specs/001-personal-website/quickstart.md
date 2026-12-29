@@ -7,7 +7,7 @@ Run commands from the repository root. Expected behavior is defined in
 
 - Homebrew's Ruby 3.2, already installed, and Google Chrome. On a new computer, run `brew install ruby@3.3`
   and use `ruby@3.3` in the path below.
-- Node 22, already installed. It runs the checks only.
+- Homebrew's Node 24, already installed as `node@24`. It runs the checks only.
 - Control of the `elioxiaolan` GitHub account
 
 ## Set up the local preview (once)
@@ -34,10 +34,11 @@ Open <http://localhost:4000>. Leave out `--drafts` when running the release chec
 With the preview running, in a second terminal:
 
 ```bash
+export PATH="$(brew --prefix)/opt/node@24/bin:$PATH"
 npx --yes linkinator@6.1.4 http://localhost:4000 --recurse
 export PUPPETEER_EXECUTABLE_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 npx --yes pa11y-ci@4.1.1 --config tests/pa11y-ci.json
-for p in "" blog/; do
+for p in "" about/; do
   npx --yes lighthouse@12.8.2 "http://localhost:4000/$p" --only-categories=performance \
     --chrome-flags="--headless=new" --quiet --output=json |
     node -pe 'Math.round(JSON.parse(require("fs").readFileSync(0)).categories.performance.score*100)'
@@ -52,11 +53,11 @@ code that is scrolled out of view; confirm by checking the same page in a wider 
 
 ## Manual checks
 
-1. **Owner (Story 1)**: Home shows the name and introduction without scrolling at 375px and 1280px wide.
-2. **Contact (Story 2)**: LinkedIn and GitHub open the correct profiles, and Email starts a message to the correct
+1. **Owner (Story 1)**: Home shows the name, greeting, and purpose without scrolling at 375px and 1280px wide.
+2. **Contact (Story 2)**: On About, LinkedIn and GitHub open the correct profiles, and Email starts a message to the correct
    address. No phone number appears.
-3. **Blog (Story 3)**: Add two posts with different dates. Both are listed newest first and open at their
-   own addresses. Remove them, and Blog shows only its heading.
+3. **Blog (Story 3)**: Add two posts with different dates. Home lists both newest first, and they open at their
+   own addresses. Remove them, and Home shows only its introduction. `/blog/` opens Home.
 4. **Mode (Story 4)**: With the device set to dark, a private window opens in night mode. Switch modes,
    change pages, then close and reopen a normal window. The choice remains and nothing flashes.
 5. **Keyboard**: Use Tab and Enter to reach and operate everything. Focus is always visible.
@@ -66,7 +67,7 @@ code that is scrolled out of view; confirm by checking the same page in a wider 
 9. **Narrow screen**: At 320px, no page scrolls sideways, including a post with long code and a wide image.
 10. **Not found**: `/missing/` shows the "page not found" page and its link home.
 11. **People (SC-001, SC-002)**: With five first-time visitors, at least four can say who the owner is and
-    what they do after 10 seconds on Home, and at least four find a contact method within 15 seconds.
+    what the site is for after 10 seconds on Home, and what the owner does after 10 seconds on About, and at least four find a contact method within 15 seconds.
 
 ## Publish the first time
 

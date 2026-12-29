@@ -1,19 +1,11 @@
 ---
 layout: default
-title: Home
+title: About
+permalink: /about/
 main_class: sections
 ---
 
-<div class="intro">
-  <div class="greeting">
-    <h1>{{ site.intro | escape }}</h1>
-    <ul class="profiles">
-      {%- for profile in site.profiles %}
-      <li><a href="{{ profile.url | escape }}" target="_blank" rel="noopener" aria-label="{{ profile.label | escape }} (opens in a new tab)" title="{{ profile.label | escape }}">{% include icon-{{ profile.icon }}.svg %}</a></li>
-      {%- endfor %}
-    </ul>
-  </div>
-</div>
+<h1 class="intro">About</h1>
 
 ---
 
@@ -59,4 +51,9 @@ January 2022 to December 2024
 
 ## Contact
 
-[{{ site.email }}](mailto:{{ site.email }})
+<ul class="contact">
+  <li><a href="mailto:{{ site.email }}">{% include icon-email.svg %}{{ site.email }}</a></li>
+  {%- for profile in site.profiles %}
+  <li><a href="{{ profile.url | escape }}" target="_blank" rel="noopener" aria-label="{{ profile.label | escape }} (opens in a new tab)">{% include icon-{{ profile.icon }}.svg %}{{ profile.label | escape }}</a></li>
+  {%- endfor %}
+</ul>

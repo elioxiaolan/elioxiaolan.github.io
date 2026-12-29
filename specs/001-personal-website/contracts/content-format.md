@@ -22,7 +22,7 @@ Write the post here in Markdown.
 Commit and push to `main`. The site then:
 
 - publishes the post at `/blog/my-first-post/`;
-- adds its title, date, and summary to `/blog/`, newest first;
+- adds its title, date, and summary to Home, newest first;
 - applies the shared layout, navigation, and both color modes.
 
 No other file needs to change. GitHub says updates can take up to 10 minutes to appear.
@@ -42,7 +42,8 @@ In `docs/_config.yml`:
 
 ```yaml
 title: PLACEHOLDER name
-intro: PLACEHOLDER one-sentence introduction
+intro: PLACEHOLDER greeting
+purpose: PLACEHOLDER one sentence on what the site is for
 description: PLACEHOLDER search description
 email: PLACEHOLDER@example.com
 profiles:

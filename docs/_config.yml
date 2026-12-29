@@ -1,18 +1,18 @@
 # Restart the preview after changing this file.
 title: Xiao (Elio) Lan
 intro: Hi there, this is Elio.
+purpose: I maintain this website to sort out what I have learned and to make sure I have really learned it.
 description: Xiao (Elio) Lan is a software engineer at Bloomberg.
 
 # Navigation shows only finished sections, in this order.
 nav:
-  - title: Blog
-    url: /blog/
-    section: blog
+  - title: About
+    url: /about/
 
-# Public email address shown under Contact on Home.
+# Public email address shown under Contact on About.
 email: elio.xiao.lan@outlook.com
 
-# Profile icons shown beside the introduction. Each needs a matching _includes/icon-<icon>.svg file.
+# Profile icons shown under Contact on About. Each needs a matching _includes/icon-<icon>.svg file.
 profiles:
   - label: LinkedIn
     icon: linkedin
@@ -34,7 +34,6 @@ defaults:
       type: posts
     values:
       layout: post
-      section: blog
 
 exclude:
   - Gemfile

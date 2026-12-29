@@ -8,8 +8,8 @@ GitHub Pages builds the site from the `docs/` folder each time `main` is pushed.
 
 | To change | Edit |
 |---|---|
-| Name, greeting, email, profile links, menu | `docs/_config.yml` |
-| Experience, education | `docs/index.md` |
+| Name, introduction, email, profile links, menu | `docs/_config.yml` |
+| Experience, education | `docs/about.md` |
 | Colors, spacing, type | `docs/assets/css/style.css` |
 
 ## Write a post

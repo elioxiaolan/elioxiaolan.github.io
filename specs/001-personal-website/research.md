@@ -28,11 +28,12 @@ No open clarifications remain.
 
 ## R3. Pages and navigation
 
-- **Decision**: Separate pages at `/` and `/blog/`, plus one page per post. Home introduces
-  the owner, so there is no About or Contact page, at the owner's request.
-- **Rationale**: The current section can be marked in HTML without scroll-tracking JavaScript (FR-003),
+- **Decision**: Separate pages at `/` and `/about/`, plus one page per post. Home lists the posts, and
+  About includes Contact, so there is no Blog or Contact page, at the owner's request. `/blog/` was
+  public before this change, so a small page there sends visitors to Home.
+- **Rationale**: The current page can be marked in HTML without scroll-tracking JavaScript (FR-003),
   and each page gets its own title and description (FR-011).
-- **Alternatives considered**: One long page like sample A. Marking the current section would need
+- **Alternatives considered**: One long page like sample A. Marking the current part would need
   JavaScript. The sample's visual style is kept; its sections become pages.
 - **Phone navigation**: Links wrap and are always visible, so no menu button is needed.
 
